@@ -526,6 +526,11 @@ ninja.data = [{
           description: "",
           section: "News",handler: () => {
               window.location.href = "/news/2026-10-24-stanford-elsevier-rankings-2026/";
+            },},{id: "news-eleven-papers-accepted-to-iclr-2027",
+          title: 'Eleven Papers Accepted to ICLR 2027',
+          description: "",
+          section: "News",handler: () => {
+              window.location.href = "/news/2026-12-17-eleven-papers-iclr-2027/";
             },},{
         id: 'social-scholar',
         title: 'Google Scholar',
