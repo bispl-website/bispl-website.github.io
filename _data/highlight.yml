@@ -1,7 +1,7 @@
 # Latest Research Highlight shown at the top of the home page.
 # To feature a different paper, just edit these fields (and drop a new image
 # into assets/img/highlight/).
-title: "Accelerating Video Inverse Problem Solvers with Autoregressive Diffusion Models"
-authors: "Taesung Kwon et al., NeurIPS 2026"
-url: "https://arxiv.org/abs/2605.20624"
-image: "assets/img/highlight/avis.jpg"
+title: "Dynamic Manipulation with World-Action Models via Counterfactual Planning"
+authors: "Sunwoo Park et al., ICLR 2027"
+url: "https://arxiv.org/abs/2609.33172"
+image: "assets/img/highlight/dpp.jpg"
