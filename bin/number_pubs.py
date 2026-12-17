@@ -36,7 +36,7 @@ Do not set `selected` by hand — it is overwritten on every build.
 import os, re
 from collections import defaultdict
 
-N_SELECTED = 6  # how many papers the home page shows
+N_SELECTED = 11  # how many papers the home page shows (raised from 6 for the 11 ICLR 2027 papers)
 
 BIB = os.path.normpath(
     os.path.join(os.path.dirname(__file__), "..", "_bibliography", "papers.bib")
