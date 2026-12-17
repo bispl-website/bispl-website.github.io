@@ -28,6 +28,51 @@ latest_posts:
     <img src="{{ hl.image | relative_url }}" alt="{{ hl.title }}">
   </a>
 </div>
+<script>
+/* Research Highlight: size the text so the navy box is exactly as tall as the
+   image. Tag, title and authors scale together, keeping their size ratios;
+   the largest scale whose text still fits (height and width) wins. */
+(function () {
+  var box = document.querySelector('.research-highlight');
+  if (!box) return;
+  var body = box.querySelector('.rh-body');
+  var img = box.querySelector('.rh-img img');
+  var parts = [['.rh-tag', 0.85], ['.rh-title', 1.55], ['.rh-authors', 0.95]];  /* rem at scale 1 */
+  var MIN = 0.6, MAX = 2.4;   /* limits on the scale */
+  function setScale(s) {
+    parts.forEach(function (p) {
+      var el = body.querySelector(p[0]);
+      if (el) el.style.fontSize = s == null ? '' : (p[1] * s).toFixed(3) + 'rem';
+    });
+  }
+  function fits(h) {
+    return body.getBoundingClientRect().height <= h + 0.5 && body.scrollWidth <= body.clientWidth + 1;
+  }
+  function fit() {
+    setScale(null);
+    if (getComputedStyle(box).flexDirection === 'column') return;  /* phones: stacked, CSS sizes */
+    var h = img.getBoundingClientRect().height;
+    if (!h) return;
+    var lo = MIN, hi = MAX;
+    for (var i = 0; i < 14; i++) {
+      var mid = (lo + hi) / 2;
+      setScale(mid);
+      if (fits(h)) lo = mid; else hi = mid;
+    }
+    setScale(lo);
+  }
+  var queued = false;
+  function schedule() {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(function () { queued = false; fit(); });
+  }
+  if (img.complete) schedule(); else img.addEventListener('load', schedule);
+  window.addEventListener('resize', schedule);
+  window.addEventListener('load', schedule);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(schedule);
+})();
+</script>
 
 <h2 class="home-section"><a href="{{ '/news/' | relative_url }}" style="color: inherit;">News</a></h2>
 {% include news.liquid limit=true %}
