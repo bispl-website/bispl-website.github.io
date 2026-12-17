@@ -229,7 +229,10 @@ body { overflow-x: hidden; }   // full-bleed 배너가 가로 스크롤 만들�
   left: 50%;                           // ├ 폭과 무관하게 항상 가운데 정렬 (이 3줄은 그대로 두세요)
   transform: translateX(-50%);         // ┘
   margin-bottom: 2.5rem;                // 배너 아래 여백
+  transition: opacity 0.25s ease;       // 글씨 크기를 맞춘 뒤 부드럽게 나타남
 }
+// 글씨 크기를 맞추는 동안(아주 잠깐)만 투명 — about.md 스크립트가 붙였다 뗌 (지우지 마세요)
+.research-highlight.rh-fitting { opacity: 0; }
 
 // ── 왼쪽 네이비 박스 ─────────────────────────────
 .research-highlight .rh-body {
@@ -257,9 +260,14 @@ body { overflow-x: hidden; }   // full-bleed 배너가 가로 스크롤 만들�
   font-weight: 700; line-height: 1.18; margin: 0 0 0.6rem; letter-spacing: 0;
 }
 .research-highlight .rh-title a { color: #fff; text-decoration: none; }  // 밑줄 없음 (넣으려면 none→underline)
-// 테마가 모든 링크에 거는 transition(애니메이션)을 배너 안에서는 끔.
-// 켜져 있으면 글씨 크기 자동 맞춤이 애니메이션 도중 값을 읽어 틀립니다 (지우지 마세요).
-.research-highlight a { transition: none !important; }
+// 테마가 링크·글자 등에 거는 transition(애니메이션)을 배너 안에서는 모두 끔.
+// 켜져 있으면 글씨 크기 자동 맞춤이 애니메이션 도중 값을 읽어, 글씨가 커졌다 줄어듭니다 (지우지 마세요).
+// html.transition 은 테마(theme.js)가 페이지를 열 때 0.5초 동안 붙이는 전체 애니메이션이라 따로 이겨야 합니다.
+html .research-highlight *,
+html.transition .research-highlight *,
+html.transition .research-highlight *::before,
+html.transition .research-highlight *::after { transition: none !important; }
+html.transition .research-highlight { transition: opacity 0.25s ease !important; }
 .research-highlight .rh-title a:hover { color: #fff; text-decoration: underline; }
 .research-highlight .rh-authors {
   color: #ffd166;                      // 저자·학회명 색 (눈에 띄는 골드)
